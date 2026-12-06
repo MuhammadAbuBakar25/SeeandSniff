@@ -2,11 +2,15 @@
 
 Muhammad Abu Bakar (MSDS25052), supervisor Dr. Mohsen Ali.
 
-The base code is the authors' (this repository is a fork of their code). I ran the authors' code for training and evaluation. The analysis notebooks and scripts in this folder are mine.
+The base code is the authors' (this repository is a fork of kaistmm/SeeandSniff). I ran the authors' code for training and evaluation. The analysis notebook and result files in this folder are mine.
 
-## Where things are
-- Checkpoint, zips and large files: https://huggingface.co/ABUBAKAR26/seeandsniff-ckpt
-- Results file: results.csv (912 test images)
+## Files in this folder
+- updated-failure analysis.ipynb: failure analysis of the official checkpoint (inference only)
+- results.csv: one row per test image (912 images)
+- per_ingredient_accuracy.csv: accuracy for each of the 50 ingredients
+
+## Other files
+- Checkpoint, heatmap zips and large files: https://huggingface.co/ABUBAKAR26/seeandsniff-ckpt
 
 ## Setup used
 - Hardware: 1x Tesla T4 (Kaggle)
@@ -19,7 +23,9 @@ The base code is the authors' (this repository is a fork of their code). I ran t
 - Most frequent confusions: tomato -> mandarin orange (12), kiwi -> mustard (10), brussels sprouts -> asparagus (10)
 
 ## How to reproduce
-1. Clone this repository and install the requirements of the authors' code.
-2. Download the checkpoint from the Hugging Face link above.
-3. Run the failure-analysis notebook on the test images.
-4. Compare the output with results.csv.
+1. Open updated-failure analysis.ipynb in Kaggle (GPU not required for inference).
+2. Run all cells. The notebook downloads the official code, the official checkpoint and the test images.
+3. Compare the output with results.csv.
+
+## Note on the saved notebook output
+The saved output in the notebook is from an earlier run (907 test images, 337 wrong). results.csv is from a later run on 912 images (338 wrong). Both use the same official checkpoint.
